@@ -1,0 +1,3 @@
+# Dependências para DESENVOLVER (inclui as de execução + ferramentas de teste).
+-r requirements.txt
+pytest>=8
