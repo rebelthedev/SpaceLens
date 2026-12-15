@@ -1,0 +1,5 @@
+# Windows e Linux marcam o fim de cada linha de forma diferente
+# (Windows: CRLF, Linux: LF). Esta regra faz o Git guardar e entregar
+# todos os arquivos de texto com LF, igual em qualquer sistema.
+# Assim não aparecem "alterações" falsas só por causa do sistema operacional.
+* text=auto eol=lf

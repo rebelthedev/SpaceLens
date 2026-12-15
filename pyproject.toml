@@ -1,0 +1,31 @@
+# Ficha técnica do projeto (padrão oficial do Python, PEP 621).
+# Diz ao pip o nome do pacote, onde está o código (pasta src/)
+# e cria o comando `spacelens` no terminal.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spacelens"
+version = "0.1.0"
+description = "Aplicativo desktop open source para análise visual de armazenamento."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+# PySide6-Essentials: só QtCore/QtGui/QtWidgets (sem WebEngine e outros extras).
+dependencies = ["PySide6-Essentials>=6.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.gui-scripts]
+# Comando `spacelens` -> chama a função main() de spacelens/main.py
+spacelens = "spacelens.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

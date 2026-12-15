@@ -1,0 +1,5 @@
+# Dependências necessárias para EXECUTAR o SpaceLens.
+# PySide6-Essentials = só os módulos principais do Qt (QtCore, QtGui, QtWidgets).
+# Não usamos o pacote "PySide6" completo porque ele também instala módulos
+# grandes que o SpaceLens não usa (WebEngine, 3D, Multimedia...).
+PySide6-Essentials>=6.6
