@@ -1,8 +1,10 @@
 """Núcleo (core) — regras do negócio, sem interface gráfica.
 
-Aqui ficará, na próxima etapa, a lógica de análise (ex.: somar tamanhos
-de pastas). Código deste pacote NÃO deve importar PySide6: assim ele pode
-ser testado facilmente e reaproveitado sem a janela.
+- `scanner.py`: motor de análise (percorre pastas e soma tamanhos reais).
+- `models.py`: estruturas de dados trocadas entre o núcleo e a interface.
+- `treemap.py`: cálculo das posições dos blocos do treemap.
+- `formatting.py`: textos legíveis para tamanhos, porcentagens e contagens.
 
-Vazio de propósito nesta etapa (o motor de análise ainda não foi autorizado).
+Código deste pacote NÃO deve importar PySide6: assim ele pode ser
+testado facilmente e reaproveitado sem a janela.
 """

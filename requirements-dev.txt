@@ -1,3 +1,5 @@
 # Dependências para DESENVOLVER (inclui as de execução + ferramentas de teste).
 -r requirements.txt
 pytest>=8
+# Gera o executável independente (SpaceLens.exe). Só para quem empacota o app.
+pyinstaller>=6

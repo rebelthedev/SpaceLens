@@ -11,7 +11,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.mark.parametrize(
     "module",
-    ["spacelens", "spacelens.main", "spacelens.core", "spacelens.ui", "spacelens.services"],
+    [
+        "spacelens", "spacelens.main", "spacelens.core", "spacelens.ui", "spacelens.services",
+        "spacelens.core.models", "spacelens.core.treemap", "spacelens.core.formatting",
+        "spacelens.services.storage", "spacelens.ui.main_window", "spacelens.ui.splash",
+        "spacelens.core.scanner", "spacelens.ui.scan_worker",
+    ],
 )
 def test_modules_are_importable(module):
     importlib.import_module(module)
@@ -43,9 +48,10 @@ def _imported_modules(file: Path) -> set[str]:
     return names
 
 
-def test_core_does_not_depend_on_qt():
-    """O núcleo deve continuar independente da interface gráfica."""
-    core_dir = PROJECT_ROOT / "src" / "spacelens" / "core"
-    for file in core_dir.rglob("*.py"):
+@pytest.mark.parametrize("package", ["core", "services"])
+def test_logic_does_not_depend_on_qt(package):
+    """Núcleo e serviços devem continuar independentes da interface gráfica."""
+    package_dir = PROJECT_ROOT / "src" / "spacelens" / package
+    for file in package_dir.rglob("*.py"):
         qt_imports = [m for m in _imported_modules(file) if m.split(".")[0] == "PySide6"]
         assert not qt_imports, f"{file} importa {qt_imports}"
