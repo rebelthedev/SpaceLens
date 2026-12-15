@@ -6,4 +6,4 @@ Ele também guarda informações gerais do aplicativo, usadas em vários lugares
 """
 
 APP_NAME = "SpaceLens"
-__version__ = "0.1.0"
+__version__ = "0.2.0"
